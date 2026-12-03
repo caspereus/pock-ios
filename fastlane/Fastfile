@@ -1,0 +1,136 @@
+# frozen_string_literal: true
+
+opt_out_usage
+default_platform(:ios)
+
+PROJECT = "Pock.xcodeproj"
+SCHEME = "Pock"
+BUNDLE_ID = "com.pock.id"
+TEAM_ID = "99532H55W7"
+
+platform :ios do
+  desc "Archive a signed App Store IPA"
+  lane :build do
+    archive_ipa
+  end
+
+  desc "Bump build, archive, and upload to TestFlight"
+  lane :beta do
+    api_key = connect_api_key
+    bump_build(api_key: api_key)
+    archive_ipa
+    upload_to_testflight(
+      api_key: api_key,
+      skip_waiting_for_build_processing: true,
+      changelog: changelog_text
+    )
+  end
+
+  desc "Archive and upload to App Store Connect (does not submit for review)"
+  lane :release do
+    api_key = connect_api_key
+    bump_build(api_key: api_key)
+    archive_ipa
+    upload_to_app_store(
+      api_key: api_key,
+      submit_for_review: false,
+      automatic_release: false,
+      force: true,
+      precheck_include_in_app_purchases: false,
+      skip_metadata: true,
+      skip_screenshots: true
+    )
+  end
+
+  desc "Set MARKETING_VERSION. Usage: bundle exec fastlane bump version:1.1"
+  lane :bump do |options|
+    version = options[:version]
+    UI.user_error!("Pass version: e.g. bundle exec fastlane bump version:1.1") if version.to_s.empty?
+    set_xcode_versions(marketing: version)
+    UI.success("MARKETING_VERSION is now #{version}")
+  end
+
+  private_lane :archive_ipa do
+    build_app(
+      project: PROJECT,
+      scheme: SCHEME,
+      configuration: "Release",
+      export_method: "app-store",
+      output_directory: "./build",
+      output_name: "Pock",
+      clean: true,
+      xcargs: "-allowProvisioningUpdates",
+      export_xcargs: "-allowProvisioningUpdates",
+      export_options: {
+        method: "app-store",
+        signingStyle: "automatic",
+        teamID: TEAM_ID
+      }
+    )
+  end
+
+  private_lane :bump_build do |options|
+    api_key = options[:api_key]
+    current = begin
+      latest_testflight_build_number(
+        api_key: api_key,
+        app_identifier: BUNDLE_ID
+      )
+    rescue StandardError
+      local_build_number
+    end
+    next_build = current.to_i + 1
+    set_xcode_versions(build: next_build)
+    UI.success("CURRENT_PROJECT_VERSION is now #{next_build}")
+  end
+end
+
+def connect_api_key
+  key_id = ENV["APP_STORE_CONNECT_KEY_ID"]
+  issuer_id = ENV["APP_STORE_CONNECT_ISSUER_ID"]
+  key_filepath = ENV["APP_STORE_CONNECT_KEY_FILEPATH"] || Dir["fastlane/AuthKey_*.p8"].first
+  key_content = ENV["APP_STORE_CONNECT_KEY"]
+
+  if key_id.to_s.empty? || issuer_id.to_s.empty? || (key_filepath.to_s.empty? && key_content.to_s.empty?)
+    UI.user_error!(
+      "Missing App Store Connect API key. Copy fastlane/.env.example to fastlane/.env " \
+      "and add KEY_ID, ISSUER_ID, plus the .p8 path (or APP_STORE_CONNECT_KEY)."
+    )
+  end
+
+  params = {
+    key_id: key_id,
+    issuer_id: issuer_id,
+    in_house: false
+  }
+  if key_content.to_s.empty?
+    params[:key_filepath] = key_filepath
+  else
+    params[:key_content] = key_content
+  end
+  app_store_connect_api_key(params)
+end
+
+def changelog_text
+  ENV["CHANGELOG"] || changelog_from_git_commits(
+    commits_count: 8,
+    pretty: "- %s",
+    merge_commit_filtering: "exclude_merges"
+  ) || "Bug fixes and improvements."
+end
+
+def project_pbxproj
+  File.expand_path("Pock.xcodeproj/project.pbxproj")
+end
+
+def local_build_number
+  match = File.read(project_pbxproj).match(/CURRENT_PROJECT_VERSION = (\d+)/)
+  match ? match[1].to_i : 0
+end
+
+def set_xcode_versions(marketing: nil, build: nil)
+  contents = File.read(project_pbxproj)
+  contents.gsub!(/MARKETING_VERSION = [^;]+;/, "MARKETING_VERSION = #{marketing};") if marketing
+  contents.gsub!(/CURRENT_PROJECT_VERSION = [^;]+;/, "CURRENT_PROJECT_VERSION = #{build};") if build
+  File.write(project_pbxproj, contents)
+end
