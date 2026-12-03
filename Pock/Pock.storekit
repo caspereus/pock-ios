@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>identifier</key>
+	<string>8F3C2A91-4B6E-4D12-9C08-7A1E5B2D9F44</string>
+	<key>nonRenewingSubscriptions</key>
+	<array/>
+	<key>products</key>
+	<array/>
+	<key>settings</key>
+	<dict>
+		<key>_applicationInternalID</key>
+		<string>0</string>
+		<key>_developerTeamID</key>
+		<string>99532H55W7</string>
+		<key>_failTransactionsEnabled</key>
+		<false/>
+		<key>_locale</key>
+		<string>en_US</string>
+		<key>_storefront</key>
+		<string>USA</string>
+		<key>_storeKitErrors</key>
+		<array/>
+		<key>_timeRate</key>
+		<integer>0</integer>
+	</dict>
+	<key>subscriptionGroups</key>
+	<array>
+		<dict>
+			<key>id</key>
+			<string>2147483601</string>
+			<key>localizations</key>
+			<array>
+				<dict>
+					<key>description</key>
+					<string></string>
+					<key>displayName</key>
+					<string>Pock Plus</string>
+					<key>locale</key>
+					<string>en_US</string>
+				</dict>
+			</array>
+			<key>name</key>
+			<string>Plus</string>
+			<key>subscriptions</key>
+			<array>
+				<dict>
+					<key>adHocOffers</key>
+					<array/>
+					<key>codeOffers</key>
+					<array/>
+					<key>displayPrice</key>
+					<string>14.99</string>
+					<key>familyShareable</key>
+					<false/>
+					<key>groupNumber</key>
+					<integer>1</integer>
+					<key>internalID</key>
+					<string>2147483612</string>
+					<key>introductoryOffer</key>
+					<null/>
+					<key>localizations</key>
+					<array>
+						<dict>
+							<key>description</key>
+							<string>Pock Plus, billed once a year.</string>
+							<key>displayName</key>
+							<string>Plus Yearly</string>
+							<key>locale</key>
+							<string>en_US</string>
+						</dict>
+					</array>
+					<key>productID</key>
+					<string>com.pock.id.plus.annual</string>
+					<key>recurringSubscriptionPeriod</key>
+					<string>P1Y</string>
+					<key>referenceName</key>
+					<string>Plus Yearly</string>
+					<key>subscriptionGroupID</key>
+					<string>2147483601</string>
+					<key>type</key>
+					<string>RecurringSubscription</string>
+					<key>winbackOffers</key>
+					<array/>
+				</dict>
+				<dict>
+					<key>adHocOffers</key>
+					<array/>
+					<key>codeOffers</key>
+					<array/>
+					<key>displayPrice</key>
+					<string>1.99</string>
+					<key>familyShareable</key>
+					<false/>
+					<key>groupNumber</key>
+					<integer>1</integer>
+					<key>internalID</key>
+					<string>2147483611</string>
+					<key>introductoryOffer</key>
+					<null/>
+					<key>localizations</key>
+					<array>
+						<dict>
+							<key>description</key>
+							<string>Pock Plus, billed every month.</string>
+							<key>displayName</key>
+							<string>Plus Monthly</string>
+							<key>locale</key>
+							<string>en_US</string>
+						</dict>
+					</array>
+					<key>productID</key>
+					<string>com.pock.id.plus.monthly</string>
+					<key>recurringSubscriptionPeriod</key>
+					<string>P1M</string>
+					<key>referenceName</key>
+					<string>Plus Monthly</string>
+					<key>subscriptionGroupID</key>
+					<string>2147483601</string>
+					<key>type</key>
+					<string>RecurringSubscription</string>
+					<key>winbackOffers</key>
+					<array/>
+				</dict>
+			</array>
+		</dict>
+	</array>
+	<key>version</key>
+	<dict>
+		<key>major</key>
+		<integer>4</integer>
+		<key>minor</key>
+		<integer>0</integer>
+	</dict>
+</dict>
+</plist>
