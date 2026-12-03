@@ -1,0 +1,7 @@
+// Shared build settings for Debug + Release.
+// Real secrets live in PockSecrets.xcconfig (gitignored). Copy from the example.
+
+POCK_SCAN_LABEL_API_BASE_URL =
+POCK_SCAN_LABEL_API_SECRET =
+
+#include? "PockSecrets.xcconfig"

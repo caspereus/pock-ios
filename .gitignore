@@ -1,0 +1,95 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Xcode user data
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+*.moved-aside
+
+# Xcode compatibility (keep shared defaults)
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Build products
+build/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.app
+*.xcarchive
+*.xcresult
+
+# Swift Package Manager
+.build/
+.swiftpm/xcode/package.xcworkspace
+.swiftpm/xcode/xcuserdata
+.swiftpm/configuration/registries.json
+
+# Playgrounds
+timeline.xctimeline
+playground.xcworkspace
+
+# CocoaPods / Carthage (unused today, keep ignored if added)
+Pods/
+Carthage/Build/
+
+# Ruby / Bundler
+vendor/bundle/
+.bundle/cache/
+.bundle/plugin/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output/
+fastlane/logs/
+fastlane/README.md
+
+# Secrets — never commit API keys or local env
+.env
+.env.*
+!.env.example
+fastlane/.env
+fastlane/.env.*
+!fastlane/.env.example
+Config/PockSecrets.xcconfig
+*.p8
+*.mobileprovision
+AuthKey_*.p8
+*.cer
+*.certSigningRequest
+*.p12
+*.pem
+
+
+# store-assets / Argent generated assets (keep config + flows)
+store-assets/out/
+store-assets/node_modules/
+store-assets/studio/node_modules/
+.argent/recordings/
+
+# Editors / local tooling
+*.swp
+*~
+.idea/
+.vscode/
+*.log
+*.tmp
+.cursor/
+.claude/

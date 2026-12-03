@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+export PATH="/opt/homebrew/opt/ruby@3.4/bin:$PATH"
+
+if [[ ! -x /opt/homebrew/opt/ruby@3.4/bin/ruby ]]; then
+  echo "Install Ruby 3.4 first: brew install ruby@3.4" >&2
+  exit 1
+fi
+
+cd "$root"
+gem install bundler --no-document
+bundle install

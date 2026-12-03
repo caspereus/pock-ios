@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.pock</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>pock</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>instagram-stories</string>
+		<string>instagram</string>
+		<string>whatsapp</string>
+	</array>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Pock saves your monthly recap image to Photos.</string>
+	<key>UILaunchScreen</key>
+	<false/>
+	<key>UIUserInterfaceStyle</key>
+	<string>Light</string>
+	<key>PockScanLabelAPIBaseURL</key>
+	<string>$(POCK_SCAN_LABEL_API_BASE_URL)</string>
+	<key>PockScanLabelAPISecret</key>
+	<string>$(POCK_SCAN_LABEL_API_SECRET)</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+export PATH="/opt/homebrew/opt/ruby@3.4/bin:$PATH"
+cd "$root"
+exec bundle exec fastlane "$@"
