@@ -1,0 +1,133 @@
+{
+  "cases": [
+    {
+      "id": "starbucks-splits-line-items",
+      "expectedTitle": "Starbucks Coffee",
+      "expectedAmount": 55000,
+      "expectedDrafts": [
+        { "title": "Caffe Latte", "amount": 28000 },
+        { "title": "Butter Croissant", "amount": 22000 }
+      ],
+      "layout": [
+        { "text": "Starbucks Coffee", "isTitle": true, "y": 0.06, "height": 0.06 },
+        { "text": "Jl. Sudirman No. 1", "isTitle": false, "y": 0.14, "height": 0.03 },
+        { "text": "Caffe Latte  28.000", "isTitle": false, "y": 0.40, "height": 0.03 },
+        { "text": "Butter Croissant  22.000", "isTitle": false, "y": 0.46, "height": 0.03 },
+        { "text": "PPN  5.000", "isTitle": false, "y": 0.62, "height": 0.03 },
+        { "text": "Grand Total  Rp 55.000", "isTitle": false, "y": 0.78, "height": 0.05 },
+        { "text": "16/09/2026", "isTitle": false, "y": 0.88, "height": 0.03 }
+      ]
+    },
+    {
+      "id": "indomaret-splits-line-items",
+      "expectedTitle": "Indomaret Tebet",
+      "expectedAmount": 18700,
+      "expectedDrafts": [
+        { "title": "Aqua", "amount": 5000 },
+        { "title": "Indomie", "amount": 12000 }
+      ],
+      "lines": [
+        "Indomaret Tebet",
+        "Aqua  5.000",
+        "Indomie  12.000",
+        "PPN  1.700",
+        "Grand Total  Rp 18.700"
+      ]
+    },
+    {
+      "id": "warung-header-beats-food-item",
+      "expectedTitle": "Warung Bu Ani",
+      "expectedAmount": 42000,
+      "lines": [
+        "Warung Bu Ani",
+        "Nasi Goreng",
+        "Es Teh Manis",
+        "Total Rp 42.000"
+      ]
+    },
+    {
+      "id": "kopi-kenangan-with-address",
+      "expectedTitle": "Kopi Kenangan Sudirman",
+      "expectedAmount": 35000,
+      "layout": [
+        { "text": "Kopi Kenangan Sudirman", "isTitle": true, "y": 0.05, "height": 0.055 },
+        { "text": "Jl. Jend. Sudirman Kav. 52", "isTitle": false, "y": 0.13, "height": 0.03 },
+        { "text": "Telp 021-1234567", "isTitle": false, "y": 0.18, "height": 0.025 },
+        { "text": "Kopi Susu Gula Aren  28.000", "isTitle": false, "y": 0.42, "height": 0.03 },
+        { "text": "Grand Total Rp 35.000", "isTitle": false, "y": 0.72, "height": 0.045 }
+      ]
+    },
+    {
+      "id": "qris-payee-from-tujuan",
+      "expectedTitle": "Budi Santoso",
+      "expectedAmount": 35000,
+      "lines": [
+        "Pembayaran Berhasil",
+        "QRIS",
+        "Rp 35.000",
+        "Tujuan",
+        "Budi Santoso",
+        "16/09/2026",
+        "No. Transaksi 998812345678"
+      ]
+    },
+    {
+      "id": "nama-kasir-does-not-become-title",
+      "expectedTitle": "Toko Sumber Jaya",
+      "expectedAmount": 75000,
+      "lines": [
+        "Toko Sumber Jaya",
+        "Jl. Melawai Raya 12",
+        "Nama Kasir: Ani",
+        "Beras 5kg  65.000",
+        "Kantong  2.000",
+        "Total Rp 75.000",
+        "16/09/2026"
+      ]
+    },
+    {
+      "id": "merchant-id-line-ignored",
+      "expectedTitle": "Tom Coffee",
+      "expectedAmount": 48000,
+      "lines": [
+        "Tom Coffee",
+        "Merchant ID 8821944",
+        "Latte  38.000",
+        "PPN  3.800",
+        "Total Bayar Rp 48.000"
+      ]
+    },
+    {
+      "id": "cash-and-change-ignored",
+      "expectedTitle": "Coffee Shop",
+      "expectedAmount": 35000,
+      "layout": [
+        { "text": "Coffee Shop", "isTitle": true, "y": 0.1, "height": 0.04 },
+        { "text": "Grand Total", "isTitle": false, "y": 0.6, "height": 0.03 },
+        { "text": "35.000", "isTitle": false, "y": 0.6, "height": 0.03 },
+        { "text": "Cash Rp 100.000", "isTitle": false, "y": 0.7, "height": 0.03 },
+        { "text": "Change Rp 65.000", "isTitle": false, "y": 0.8, "height": 0.03 }
+      ]
+    },
+    {
+      "id": "memory-spelling-preserved",
+      "expectedTitle": "Kopi Kenangan Sudirman",
+      "expectedAmount": 28000,
+      "memoryTitles": ["Kopi Kenangan Sudirman"],
+      "lines": [
+        "KOPI KENANGAN SUDIRMAN",
+        "Total Rp 28.000"
+      ]
+    },
+    {
+      "id": "memory-does-not-collapse-to-short-token",
+      "expectedTitle": "Namaste Cafe Menteng",
+      "expectedAmount": 90000,
+      "memoryTitles": ["Cafe"],
+      "lines": [
+        "Namaste Cafe Menteng",
+        "Total Rp 90.000"
+      ]
+    }
+  ]
+}
